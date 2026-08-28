@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DECO MUSIC CLUB - Capoliveri - Isola d'Elba | Info Tavoli & Privè</title>
+    <meta name="description" content="Sito ufficiale DECO Music Club Capoliveri Isola d'Elba. Informazioni tavoli, privè e prenotazione con listino prezzi ufficiale.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Particle & Ambient Background Layer -->
+    <div class="ambient-bg">
+        <div class="glow-sphere glow-1"></div>
+        <div class="glow-sphere glow-2"></div>
+        <div class="stars-container"></div>
+    </div>
+
+    <!-- Target Iframe per invio in background senza mai far uscire l'utente dal sito -->
+    <iframe name="background_mail_iframe" id="background_mail_iframe" style="display:none;"></iframe>
+
+    <!-- Main Container (Home Screen - 9:16 Smartphone Format) -->
+    <main class="main-wrapper">
+        <!-- Top Section: Logo (SPOSTATO ANCORA PIÙ IN ALTO) -->
+        <header class="header-section top-aligned">
+            <div class="logo-box">
+                <img src="assets/logo.png" alt="DECO Club Logo" class="club-logo">
+            </div>
+        </header>
+
+        <!-- Center Content & CTA Centrato Perfettamente tra Logo e Scritta in Basso -->
+        <section class="cta-section centered-cta">
+            <button id="openInfoBtn" class="btn-primary pulse-btn text-center">
+                <span class="btn-text">INFO TAVOLI E PRIVÈ</span>
+            </button>
+        </section>
+
+        <!-- Bottom Section: Location & Branding Image SUPER IN BASSO -->
+        <footer class="footer-section bottom-aligned">
+            <div class="footer-graphic">
+                <img src="assets/scritta in basso.png" alt="DECO MUSIC CLUB - CAPOLIVERI - ISOLA D'ELBA" class="bottom-graphic">
+            </div>
+        </footer>
+    </main>
+
+    <!-- Modal 1: Listino Prezzi (Price List) -->
+    <div id="priceListModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card glass-panel">
+            <button class="close-modal" id="closePriceList" aria-label="Chiudi listino">&times;</button>
+
+            <!-- Top Header Logo inside Modal -->
+            <div class="modal-header-logo">
+                <img src="assets/logo.png" alt="DECO Club Logo" class="modal-club-logo">
+            </div>
+
+            <div class="modal-header">
+                <h2 id="modalTitle" class="gold-title text-center">LISTINO PREZZI TAVOLI & PRIVÈ</h2>
+            </div>
+
+            <div class="price-list-grid">
+                <div class="price-item">
+                    <div class="drink-info">
+                        <span class="drink-icon">🍸</span>
+                        <span class="drink-name">VODKA ABSOLUT</span>
+                    </div>
+                    <span class="drink-price">140 €</span>
+                </div>
+
+                <div class="price-item">
+                    <div class="drink-info">
+                        <span class="drink-icon">🍸</span>
+                        <span class="drink-name">TANQUERAY</span>
+                    </div>
+                    <span class="drink-price">140 €</span>
+                </div>
+
+                <div class="price-item">
+                    <div class="drink-info">
+                        <span class="drink-icon">🍾</span>
+                        <span class="drink-name">GREY GOOSE</span>
+                    </div>
+                    <span class="drink-price">200 €</span>
+                </div>
+
+                <div class="price-item">
+                    <div class="drink-info">
+                        <span class="drink-icon">🥂</span>
+                        <span class="drink-name">PROSECCO</span>
+                    </div>
+                    <span class="drink-price">60 €</span>
+                </div>
+
+                <div class="price-item">
+                    <div class="drink-info">
+                        <span class="drink-icon">🍸</span>
+                        <span class="drink-name">GIN HENDRICKS</span>
+                    </div>
+                    <span class="drink-price">200 €</span>
+                </div>
+
+                <div class="price-item">
+                    <div class="drink-info">
+                        <span class="drink-icon">🍸</span>
+                        <span class="drink-name">GIN MARE</span>
+                    </div>
+                    <span class="drink-price">200 €</span>
+                </div>
+            </div>
+
+            <div class="price-list-footer">
+                <button id="openBookingBtn" class="btn-booking glow-red">
+                    <span>Clicca qua per prenotare il tuo tavolo</span>
+                </button>
+            </div>
+
+            <!-- Bottom Graphic inside Modal -->
+            <div class="modal-footer-graphic">
+                <img src="assets/scritta in basso.png" alt="DECO MUSIC CLUB - CAPOLIVERI - ISOLA D'ELBA" class="modal-bottom-graphic">
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Wizard Prenotazione Tavolo (3 Step Booking) -->
+    <div id="bookingModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+        <div class="modal-card glass-panel wizard-card">
+            <button class="close-modal" id="closeBooking" aria-label="Chiudi prenotazione">&times;</button>
+
+            <!-- Top Header Logo inside Booking Modal -->
+            <div class="modal-header-logo">
+                <img src="assets/logo.png" alt="DECO Club Logo" class="modal-club-logo">
+            </div>
+
+            <!-- Stepper Progress Bar -->
+            <div class="stepper-bar">
+                <div class="step-indicator active" id="stepInd1">1</div>
+                <div class="step-line" id="line1"></div>
+                <div class="step-indicator" id="stepInd2">2</div>
+                <div class="step-line" id="line2"></div>
+                <div class="step-indicator" id="stepInd3">3</div>
+            </div>
+
+            <!-- FORM NASCOSTO DI INVIO EMAIL AUTOMATICO A BALANJESSICA25@GMAIL.COM -->
+            <form id="bookingMailForm" action="https://formsubmit.co/balanjessica25@gmail.com" method="POST" target="background_mail_iframe">
+                <input type="hidden" name="_subject" value="🍾 NUOVA PRENOTAZIONE TAVOLO - DECO MUSIC CLUB">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="NOME TAVOLO" id="hiddenName">
+                <input type="hidden" name="TELEFONO REFERENTE" id="hiddenPhone">
+                <input type="hidden" name="TOTALE PERSONE" id="hiddenPeople">
+                <input type="hidden" name="MAGGIORENNI" id="hiddenAdults">
+                <input type="hidden" name="BOTTIGLIE SELEZIONATE" id="hiddenBottles">
+                <input type="hidden" name="SPESA TOTALE" id="hiddenTotal">
+            </form>
+
+            <!-- SCHERMATA 1: Dati Referente -->
+            <div id="screen1" class="wizard-screen active-screen">
+                <h2 id="bookingTitle" class="gold-title text-center">PRENOTAZIONE TAVOLO</h2>
+                <p class="subtitle text-center">Passo 1 di 2 — Dati di Riferimento</p>
+
+                <div class="wizard-form">
+                    <div class="form-group">
+                        <label for="tableNameInput">A CHE NOME FARE IL TAVOLO?</label>
+                        <input type="text" id="tableNameInput" placeholder="Inserisci Nome e Cognome" required autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneInput">NUMERO DI TELEFONO DI RIFERIMENTO</label>
+                        <input type="tel" id="phoneInput" placeholder="Es. 333 1234567" required autocomplete="tel">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="gotoStep2Btn" class="btn-next">
+                            <span>PROSEGUI &rarr;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCHERMATA 2: Composizione Gruppo e Bottiglie -->
+            <div id="screen2" class="wizard-screen hidden-screen">
+                <h2 class="gold-title text-center">COMPOSIZIONE TAVOLO & BOTTIGLIE</h2>
+                <p class="subtitle text-center">Passo 2 di 2 — Persone & Selezione Consumazioni</p>
+
+                <div class="wizard-form">
+                    <!-- Counter Persone -->
+                    <div class="people-row">
+                        <div class="form-group half">
+                            <label for="totalPeople">QUANTI SIETE?</label>
+                            <input type="number" id="totalPeople" min="1" max="50" value="5" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="adultPeople">PERSONE MAGGIORENNI?</label>
+                            <input type="number" id="adultPeople" min="1" max="50" value="5" required>
+                        </div>
+                    </div>
+
+                    <!-- Rule Box info 40 euro -->
+                    <div class="rule-badge">
+                        <div class="rule-icon">💡</div>
+                        <div class="rule-text">
+                            Spesa minima obbligatoria: <strong>40 € a persona</strong>.<br>
+                            Per <span id="peopleCountBadge">5</span> persone: minimo <strong id="minSpendBadge">200 €</strong>.
+                        </div>
+                    </div>
+
+                    <!-- Bottle Selection List con Bordi Tutti Bianchi -->
+                    <div class="bottle-selection-list">
+                        <h4 class="section-subtitle">SELEZIONA LE BOTTIGLIE (Max 5 per tipo):</h4>
+
+                        <!-- Item Vodka Absolut -->
+                        <div class="bottle-picker-item" data-price="140">
+                            <div class="bottle-meta">
+                                <span class="b-name">VODKA ABSOLUT</span>
+                                <span class="b-price">140 €</span>
+                            </div>
+                            <div class="quantity-controls">
+                                <button type="button" class="btn-qty minus" data-target="qtyAbsolut">-</button>
+                                <input type="number" id="qtyAbsolut" class="qty-input" value="0" min="0" max="5" readonly>
+                                <button type="button" class="btn-qty plus" data-target="qtyAbsolut">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Item Tanqueray -->
+                        <div class="bottle-picker-item" data-price="140">
+                            <div class="bottle-meta">
+                                <span class="b-name">TANQUERAY</span>
+                                <span class="b-price">140 €</span>
+                            </div>
+                            <div class="quantity-controls">
+                                <button type="button" class="btn-qty minus" data-target="qtyTanqueray">-</button>
+                                <input type="number" id="qtyTanqueray" class="qty-input" value="0" min="0" max="5" readonly>
+                                <button type="button" class="btn-qty plus" data-target="qtyTanqueray">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Item Grey Goose -->
+                        <div class="bottle-picker-item" data-price="200">
+                            <div class="bottle-meta">
+                                <span class="b-name">GREY GOOSE</span>
+                                <span class="b-price">200 €</span>
+                            </div>
+                            <div class="quantity-controls">
+                                <button type="button" class="btn-qty minus" data-target="qtyGreyGoose">-</button>
+                                <input type="number" id="qtyGreyGoose" class="qty-input" value="0" min="0" max="5" readonly>
+                                <button type="button" class="btn-qty plus" data-target="qtyGreyGoose">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Item Prosecco -->
+                        <div class="bottle-picker-item" data-price="60">
+                            <div class="bottle-meta">
+                                <span class="b-name">PROSECCO</span>
+                                <span class="b-price">60 €</span>
+                            </div>
+                            <div class="quantity-controls">
+                                <button type="button" class="btn-qty minus" data-target="qtyProsecco">-</button>
+                                <input type="number" id="qtyProsecco" class="qty-input" value="0" min="0" max="5" readonly>
+                                <button type="button" class="btn-qty plus" data-target="qtyProsecco">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Item Gin Hendricks -->
+                        <div class="bottle-picker-item" data-price="200">
+                            <div class="bottle-meta">
+                                <span class="b-name">GIN HENDRICKS</span>
+                                <span class="b-price">200 €</span>
+                            </div>
+                            <div class="quantity-controls">
+                                <button type="button" class="btn-qty minus" data-target="qtyHendricks">-</button>
+                                <input type="number" id="qtyHendricks" class="qty-input" value="0" min="0" max="5" readonly>
+                                <button type="button" class="btn-qty plus" data-target="qtyHendricks">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Item Gin Mare -->
+                        <div class="bottle-picker-item" data-price="200">
+                            <div class="bottle-meta">
+                                <span class="b-name">GIN MARE</span>
+                                <span class="b-price">200 €</span>
+                            </div>
+                            <div class="quantity-controls">
+                                <button type="button" class="btn-qty minus" data-target="qtyGinMare">-</button>
+                                <input type="number" id="qtyGinMare" class="qty-input" value="0" min="0" max="5" readonly>
+                                <button type="button" class="btn-qty plus" data-target="qtyGinMare">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Total & Validation Panel -->
+                    <div class="spend-summary-card">
+                        <div class="spend-row">
+                            <span>Totale Selezionato:</span>
+                            <strong id="currentTotalDisplay">0 €</strong>
+                        </div>
+                        <div class="spend-row">
+                            <span>Minimo Richiesto (<span id="summaryPeople">5</span> persone × 40€):</span>
+                            <strong id="requiredMinDisplay">200 €</strong>
+                        </div>
+
+                        <div id="validationFeedback" class="validation-msg invalid">
+                            ⚠️ Mancano <span id="missingAmount">200</span> € per raggiungere la spesa minima del tavolo.
+                        </div>
+                    </div>
+
+                    <div class="form-actions nav-two-btn">
+                        <button type="button" id="backToStep1Btn" class="btn-secondary">&larr; Indietro</button>
+                        <button type="button" id="gotoStep3Btn" class="btn-next disabled-btn" disabled>
+                            <span>AVANTI &rarr;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCHERMATA 3: Messaggio di Grazie Finale per i Clienti -->
+            <div id="screen3" class="wizard-screen hidden-screen text-center">
+                <div class="success-icon-box">
+                    <span class="animated-check">✓</span>
+                </div>
+                
+                <h2 class="gold-title thanks-title">GRAZIE</h2>
+                <p class="thanks-message">attendi il tuo messaggio di conferma su whatsapp</p>
+
+                <!-- Booking Summary Box -->
+                <div class="summary-details-box">
+                    <h3>RIEPILOGO PRENOTAZIONE TAVOLO</h3>
+                    <p><strong>Nome Tavolo:</strong> <span id="sumName">-</span></p>
+                    <p><strong>Telefono:</strong> <span id="sumPhone">-</span></p>
+                    <p><strong>Persone:</strong> <span id="sumPeople">-</span> (<span id="sumAdults">-</span> Maggiorenni)</p>
+                    <p><strong>Bottiglie Ordinate:</strong></p>
+                    <ul id="sumBottlesList" class="summary-bottles"></ul>
+                    <p class="sum-total"><strong>Spesa Totale:</strong> <span id="sumTotalCost">0 €</span></p>
+                </div>
+
+                <!-- Pulsante Invia Riepilogo: lampeggia, non apre nessuna app esterna -->
+                <div class="email-backup-action" style="margin-bottom: 0.8rem;">
+                    <button type="button" id="sendSummaryBtn" class="btn-email-backup blink-btn">
+                        📧 INVIA RIEPILOGO
+                    </button>
+                    <p id="sendStatusMsg" style="display:none; font-size:0.78rem; color:#2ecc71; margin-top:0.4rem; text-align:center; font-weight:700;">✓ Riepilogo salvato!</p>
+                </div>
+
+                <!-- Dicitura richiesta sotto il grazie -->
+                <p class="contact-support-text">
+                    - per qualsiasi riferimento o problema di conferma contattare il 328 934 1392
+                </p>
+            </div>
+
+            <!-- Bottom Graphic inside Booking Modal -->
+            <div class="modal-footer-graphic">
+                <img src="assets/scritta in basso.png" alt="DECO MUSIC CLUB - CAPOLIVERI - ISOLA D'ELBA" class="modal-bottom-graphic">
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
